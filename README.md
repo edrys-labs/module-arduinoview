@@ -7,7 +7,7 @@ clicks and inputs go back to the Arduino.
 The experiment lives on the Arduino: plug in a different board with a different sketch, and the same Edrys class
 shows a different experiment.
 
-![The module in a student's browser: an Arduino GUI with a button, a slider, a text field and a live graph](screenshot.png)
+![The module at the station: an Arduino GUI with a button, a slider, a text field and a live graph](screenshot.png)
 
 See the example lab at <https://github.com/edrys-labs/lab-arduinoview/> and the
 [demo on YouTube](https://www.youtube.com/watch?v=gb14CpXkoec).
@@ -32,9 +32,12 @@ any browser works for them.
 
 Students join the station's room and see the GUI. A student who joins later gets the GUI as it is at that moment.
 
-The header shows everyone the state of the device: **not connected**, **connecting…**,
+The toolbar shows everyone the state of the device: **not connected**, **connecting…**,
 **connected · 57600 baud**, **device lost**, or **no station** when the room has no station. Errors such as a
 cancelled port dialog or a busy port appear next to it, for everyone.
+
+The module follows the classroom's light or dark theme (the operating system's when opened on its own). The
+Arduino's GUI keeps a white surface in both, since its page brings no styles of its own.
 
 The station and teachers have the connection controls (baud rate, auto-connect, Connect/Disconnect). A teacher in
 the station's room uses them remotely: the station carries out the teacher's clicks, and ignores such requests

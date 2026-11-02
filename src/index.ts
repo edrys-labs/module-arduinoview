@@ -119,15 +119,16 @@ function render() {
   const present = station || stationInRoom()
   const busy = state.status === 'connecting'
 
+  // text and edrys-pill kind
   let badge: [string, string]
-  if (!ready) badge = ['loading…', 'wait']
-  else if (!present) badge = ['no station', 'off']
-  else if (state.connected) badge = [`connected · ${state.baudrate} baud`, 'on']
-  else if (state.status === 'connecting') badge = ['connecting…', 'wait']
-  else if (state.status === 'lost') badge = ['device lost', 'off']
-  else badge = ['not connected', 'off']
+  if (!ready) badge = ['loading…', '']
+  else if (!present) badge = ['no station', '']
+  else if (state.connected) badge = [`connected · ${state.baudrate} baud`, 'ok']
+  else if (state.status === 'connecting') badge = ['connecting…', 'warn']
+  else if (state.status === 'lost') badge = ['device lost', 'error']
+  else badge = ['not connected', '']
   ui.badge.textContent = badge[0]
-  ui.badge.className = 'badge ' + badge[1]
+  ui.badge.className = 'edrys-pill ' + badge[1]
 
   ui.message.textContent = ready && !present ? 'Open this room as a station to connect an Arduino.' : state.error
 

@@ -113,33 +113,34 @@ function render() {
     const station = isStation();
     const present = station || stationInRoom();
     const busy = state.status === "connecting";
+    // text and edrys-pill kind
     let badge;
     if (!ready) badge = [
         "loading\u2026",
-        "wait"
+        ""
     ];
     else if (!present) badge = [
         "no station",
-        "off"
+        ""
     ];
     else if (state.connected) badge = [
         `connected \xb7 ${state.baudrate} baud`,
-        "on"
+        "ok"
     ];
     else if (state.status === "connecting") badge = [
         "connecting\u2026",
-        "wait"
+        "warn"
     ];
     else if (state.status === "lost") badge = [
         "device lost",
-        "off"
+        "error"
     ];
     else badge = [
         "not connected",
-        "off"
+        ""
     ];
     ui.badge.textContent = badge[0];
-    ui.badge.className = "badge " + badge[1];
+    ui.badge.className = "edrys-pill " + badge[1];
     ui.message.textContent = ready && !present ? "Open this room as a station to connect an Arduino." : state.error;
     // students see the state, the station and teachers control it
     const controls = station || isTeacher();
@@ -650,4 +651,4 @@ window.addEventListener("message", (event)=>{
 ui.sandbox.addEventListener("load", helloSandbox);
 render();
 
-//# sourceMappingURL=index.aea8f823.js.map
+//# sourceMappingURL=index.837a9df7.js.map
