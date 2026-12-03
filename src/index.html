@@ -8,6 +8,10 @@
       name="description"
       content="Host websites on an Arduino and use them from every browser in the room. The station connects the Arduino via Web Serial (Chrome, Edge or Firefox 151+). For more information and configuration, see:<br /><a href='https://github.com/edrys-labs/module-arduinoview' target='_blank'>https://github.com/edrys-labs/module-arduinoview</a>"
     />
+    <meta name="description" lang="de" content="Webseiten auf einem Arduino bereitstellen und von jedem Browser im Raum nutzen. Die Station verbindet den Arduino über Web Serial (Chrome, Edge oder Firefox 151+). Mehr Informationen und Einstellungen:<br /><a href='https://github.com/edrys-labs/module-arduinoview' target='_blank'>https://github.com/edrys-labs/module-arduinoview</a>" />
+    <meta name="description" lang="uk" content="Розміщуйте вебсторінки на Arduino і користуйтеся ними з кожного браузера в кімнаті. Станція підключає Arduino через Web Serial (Chrome, Edge або Firefox 151+). Докладніше про можливості й налаштування:<br /><a href='https://github.com/edrys-labs/module-arduinoview' target='_blank'>https://github.com/edrys-labs/module-arduinoview</a>" />
+    <meta name="description" lang="ar" content="استضف مواقع ويب على Arduino واستخدمها من كل متصفح في الغرفة. تتصل المحطة بـ Arduino عبر Web Serial (Chrome أو Edge أو Firefox 151+). لمزيد من المعلومات والإعدادات:<br /><a href='https://github.com/edrys-labs/module-arduinoview' target='_blank'>https://github.com/edrys-labs/module-arduinoview</a>" />
+    <meta name="description" lang="es" content="Aloja sitios web en un Arduino y úsalos desde cualquier navegador de la sala. La estación conecta el Arduino por Web Serial (Chrome, Edge o Firefox 151+). Más información y configuración:<br /><a href='https://github.com/edrys-labs/module-arduinoview' target='_blank'>https://github.com/edrys-labs/module-arduinoview</a>" />
 
     <meta name="show-in" content="station" />
 
@@ -18,11 +22,25 @@
           'baudrate': {
             'type': 'select',
             'options': ['110', '300', '1200', '2400', '4800', '9600', '19200', '38400', '57600', '115200'],
-            'hint': 'Baud rate of the Arduino sketch. Leave empty to let the station choose (default: 9600)'
+            'label': { 'en': 'Baud rate', 'de': 'Baudrate', 'uk': 'Швидкість (бод)', 'ar': 'معدل الباود', 'es': 'Velocidad en baudios' },
+            'hint': {
+              'en': 'Baud rate of the Arduino sketch. Leave empty to let the station choose (default: 9600)',
+              'de': 'Baudrate des Arduino-Sketches. Leer lassen, damit die Station sie wählt (Standard: 9600)',
+              'uk': 'Швидкість у бодах для скетча Arduino. Залиште порожнім, щоб її обрала станція (типово: 9600)',
+              'ar': 'معدل الباود لبرنامج Arduino. اتركه فارغًا لتختاره المحطة (الافتراضي: 9600)',
+              'es': 'Velocidad en baudios del sketch de Arduino. Déjalo vacío para que la elija la estación (por defecto: 9600)'
+            }
           },
           'autoconnect': {
             'type': 'boolean',
-            'hint': 'Connect to the Arduino when the station opens and when it is plugged in again (the station must have chosen the port once)'
+            'label': { 'en': 'Auto-connect', 'de': 'Automatisch verbinden', 'uk': 'Автопідключення', 'ar': 'اتصال تلقائي', 'es': 'Conexión automática' },
+            'hint': {
+              'en': 'Connect to the Arduino when the station opens and when it is plugged in again (the station must have chosen the port once)',
+              'de': 'Mit dem Arduino verbinden, wenn die Station öffnet und wenn er wieder eingesteckt wird (die Station muss den Port einmal gewählt haben)',
+              'uk': 'Підключатися до Arduino, коли станція відкривається і коли його знову під’єднують (станція має один раз вибрати порт)',
+              'ar': 'الاتصال بـ Arduino عند فتح المحطة وعند توصيله مرة أخرى (يجب أن تكون المحطة قد اختارت المنفذ مرة واحدة)',
+              'es': 'Conectar con el Arduino cuando se abre la estación y cuando se vuelve a enchufar (la estación debe haber elegido el puerto una vez)'
+            }
           }
         }
       }"
@@ -133,18 +151,19 @@
     </style>
   </head>
   <body>
+    <!-- data-i18n / data-i18n-title: replaced in the user's language by index.ts -->
     <header id="app" class="edrys-toolbar">
-      <span id="badge" class="edrys-pill" title="State of the Arduino">loading…</span>
+      <span id="badge" class="edrys-pill" title="State of the Arduino" data-i18n-title="badgeTitle">loading…</span>
       <span id="message" class="message" role="status"></span>
       <span class="edrys-spacer"></span>
 
       <!-- the station's: students see the state, not these -->
       <span id="station-controls" class="station-controls" hidden>
         <label>
-          <input type="checkbox" id="autoconnect" /> auto-connect
+          <input type="checkbox" id="autoconnect" /> <span data-i18n="autoconnect">auto-connect</span>
         </label>
         <label>
-          baud
+          <span data-i18n="baud">baud</span>
           <select id="baudrate">
             <option value="110">110</option>
             <option value="300">300</option>
@@ -165,7 +184,7 @@
       </span>
       <button id="reload">
         <span class="oi" data-glyph="reload" aria-hidden="true"></span>
-        Reload
+        <span data-i18n="reload">Reload</span>
       </button>
     </header>
 
@@ -176,6 +195,7 @@
       <iframe
         id="sandbox"
         title="GUI of the Arduino"
+        data-i18n-title="gui"
         src="./sandbox.html"
         sandbox="allow-scripts allow-downloads allow-modals"
       ></iframe>

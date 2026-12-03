@@ -72,6 +72,133 @@ const logging = 0;
 function logger(lvl, msg) {
     if (logging >= lvl) console.log(msg);
 }
+// ---------------------------------------------------------------------------
+// The module's own texts in the classroom's languages; Edrys.language picks
+// one, English when it or a text is missing. The station's error (state.error)
+// is shared with every peer, so it stays in the station's words.
+const TEXTS = {
+    en: {
+        loading: "loading\u2026",
+        noStation: "no station",
+        connected: "connected \xb7 {baud} baud",
+        connecting: "connecting\u2026",
+        lost: "device lost",
+        notConnected: "not connected",
+        badgeTitle: "State of the Arduino",
+        openAsStation: "Open this room as a station to connect an Arduino.",
+        autoconnect: "auto-connect",
+        baud: "baud",
+        connect: "Connect",
+        disconnect: "Disconnect",
+        reload: "Reload",
+        reloadArduino: "Ask the Arduino for its GUI again",
+        reloadStation: "Load the GUI again from the station",
+        gui: "GUI of the Arduino",
+        tooLarge: "The GUI of the Arduino is too large to be sent to you. It shows up when the station reloads it.",
+        waitingGui: "Waiting for the GUI of the Arduino\u2026",
+        connectToShow: "Connect an Arduino to show its GUI.",
+        waitingStation: "Waiting for the station to connect an Arduino\u2026"
+    },
+    de: {
+        loading: "wird geladen\u2026",
+        noStation: "keine Station",
+        connected: "verbunden \xb7 {baud} Baud",
+        connecting: "verbinde\u2026",
+        lost: "Ger\xe4t getrennt",
+        notConnected: "nicht verbunden",
+        badgeTitle: "Zustand des Arduino",
+        openAsStation: "\xd6ffne diesen Raum als Station, um einen Arduino zu verbinden.",
+        autoconnect: "automatisch verbinden",
+        baud: "Baud",
+        connect: "Verbinden",
+        disconnect: "Trennen",
+        reload: "Neu laden",
+        reloadArduino: "Den Arduino erneut nach seiner Oberfl\xe4che fragen",
+        reloadStation: "Die Oberfl\xe4che erneut von der Station laden",
+        gui: "Oberfl\xe4che des Arduino",
+        tooLarge: "Die Oberfl\xe4che des Arduino ist zu gro\xdf, um sie dir zu senden. Sie erscheint, wenn die Station sie neu l\xe4dt.",
+        waitingGui: "Warte auf die Oberfl\xe4che des Arduino\u2026",
+        connectToShow: "Verbinde einen Arduino, um seine Oberfl\xe4che zu zeigen.",
+        waitingStation: "Warte, bis die Station einen Arduino verbindet\u2026"
+    },
+    uk: {
+        loading: "\u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F\u2026",
+        noStation: "\u043D\u0435\u043C\u0430\u0454 \u0441\u0442\u0430\u043D\u0446\u0456\u0457",
+        connected: "\u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E \xb7 {baud} \u0431\u043E\u0434",
+        connecting: "\u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044F\u2026",
+        lost: "\u043F\u0440\u0438\u0441\u0442\u0440\u0456\u0439 \u0432\u0456\u0434\u2019\u0454\u0434\u043D\u0430\u043D\u043E",
+        notConnected: "\u043D\u0435 \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+        badgeTitle: "\u0421\u0442\u0430\u043D Arduino",
+        openAsStation: "\u0412\u0456\u0434\u043A\u0440\u0438\u0439\u0442\u0435 \u0446\u044E \u043A\u0456\u043C\u043D\u0430\u0442\u0443 \u044F\u043A \u0441\u0442\u0430\u043D\u0446\u0456\u044E, \u0449\u043E\u0431 \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0438 Arduino.",
+        autoconnect: "\u0430\u0432\u0442\u043E\u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044F",
+        baud: "\u0431\u043E\u0434",
+        connect: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u0438",
+        disconnect: "\u0412\u0456\u0434\u2019\u0454\u0434\u043D\u0430\u0442\u0438",
+        reload: "\u041F\u0435\u0440\u0435\u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438",
+        reloadArduino: "\u0417\u043D\u043E\u0432\u0443 \u0437\u0430\u043F\u0440\u043E\u0441\u0438\u0442\u0438 \u0456\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0432 Arduino",
+        reloadStation: "\u0417\u043D\u043E\u0432\u0443 \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0456\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0437\u0456 \u0441\u0442\u0430\u043D\u0446\u0456\u0457",
+        gui: "\u0406\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 Arduino",
+        tooLarge: "\u0406\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 Arduino \u0437\u0430\u0432\u0435\u043B\u0438\u043A\u0438\u0439, \u0449\u043E\u0431 \u043D\u0430\u0434\u0456\u0441\u043B\u0430\u0442\u0438 \u0439\u043E\u0433\u043E \u0432\u0430\u043C. \u0412\u0456\u043D \u0437\u2019\u044F\u0432\u0438\u0442\u044C\u0441\u044F, \u043A\u043E\u043B\u0438 \u0441\u0442\u0430\u043D\u0446\u0456\u044F \u0439\u043E\u0433\u043E \u043F\u0435\u0440\u0435\u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u044C.",
+        waitingGui: "\u041E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u043D\u044F \u0456\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0443 Arduino\u2026",
+        connectToShow: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0456\u0442\u044C Arduino, \u0449\u043E\u0431 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u0438 \u0439\u043E\u0433\u043E \u0456\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441.",
+        waitingStation: "\u041E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u043D\u044F, \u043F\u043E\u043A\u0438 \u0441\u0442\u0430\u043D\u0446\u0456\u044F \u043F\u0456\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C Arduino\u2026"
+    },
+    ar: {
+        loading: "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0645\u064A\u0644\u2026",
+        noStation: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0645\u062D\u0637\u0629",
+        connected: "\u0645\u062A\u0635\u0644 \xb7 {baud} \u0628\u0627\u0648\u062F",
+        connecting: "\u062C\u0627\u0631\u064D \u0627\u0644\u0627\u062A\u0635\u0627\u0644\u2026",
+        lost: "\u0627\u0646\u0642\u0637\u0639 \u0627\u0644\u062C\u0647\u0627\u0632",
+        notConnected: "\u063A\u064A\u0631 \u0645\u062A\u0635\u0644",
+        badgeTitle: "\u062D\u0627\u0644\u0629 Arduino",
+        openAsStation: "\u0627\u0641\u062A\u062D \u0647\u0630\u0647 \u0627\u0644\u063A\u0631\u0641\u0629 \u0643\u0645\u062D\u0637\u0629 \u0644\u062A\u0648\u0635\u064A\u0644 Arduino.",
+        autoconnect: "\u0627\u062A\u0635\u0627\u0644 \u062A\u0644\u0642\u0627\u0626\u064A",
+        baud: "\u0628\u0627\u0648\u062F",
+        connect: "\u0627\u062A\u0635\u0627\u0644",
+        disconnect: "\u0642\u0637\u0639 \u0627\u0644\u0627\u062A\u0635\u0627\u0644",
+        reload: "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+        reloadArduino: "\u0627\u0637\u0644\u0628 \u0648\u0627\u062C\u0647\u0629 Arduino \u0645\u0631\u0629 \u0623\u062E\u0631\u0649",
+        reloadStation: "\u062D\u0645\u0651\u0644 \u0627\u0644\u0648\u0627\u062C\u0647\u0629 \u0645\u0646 \u0627\u0644\u0645\u062D\u0637\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649",
+        gui: "\u0648\u0627\u062C\u0647\u0629 Arduino",
+        tooLarge: "\u0648\u0627\u062C\u0647\u0629 Arduino \u0623\u0643\u0628\u0631 \u0645\u0646 \u0623\u0646 \u062A\u064F\u0631\u0633\u0644 \u0625\u0644\u064A\u0643. \u0633\u062A\u0638\u0647\u0631 \u0639\u0646\u062F\u0645\u0627 \u062A\u0639\u064A\u062F \u0627\u0644\u0645\u062D\u0637\u0629 \u062A\u062D\u0645\u064A\u0644\u0647\u0627.",
+        waitingGui: "\u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0648\u0627\u062C\u0647\u0629 Arduino\u2026",
+        connectToShow: "\u0648\u0635\u0651\u0644 Arduino \u0644\u0639\u0631\u0636 \u0648\u0627\u062C\u0647\u062A\u0647.",
+        waitingStation: "\u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0623\u0646 \u062A\u0648\u0635\u0651\u0644 \u0627\u0644\u0645\u062D\u0637\u0629 Arduino\u2026"
+    },
+    es: {
+        loading: "cargando\u2026",
+        noStation: "sin estaci\xf3n",
+        connected: "conectado \xb7 {baud} baudios",
+        connecting: "conectando\u2026",
+        lost: "dispositivo perdido",
+        notConnected: "no conectado",
+        badgeTitle: "Estado del Arduino",
+        openAsStation: "Abre esta sala como estaci\xf3n para conectar un Arduino.",
+        autoconnect: "conexi\xf3n autom\xe1tica",
+        baud: "baudios",
+        connect: "Conectar",
+        disconnect: "Desconectar",
+        reload: "Recargar",
+        reloadArduino: "Pedir de nuevo la interfaz al Arduino",
+        reloadStation: "Cargar de nuevo la interfaz desde la estaci\xf3n",
+        gui: "Interfaz del Arduino",
+        tooLarge: "La interfaz del Arduino es demasiado grande para envi\xe1rtela. Aparece cuando la estaci\xf3n la recarga.",
+        waitingGui: "Esperando la interfaz del Arduino\u2026",
+        connectToShow: "Conecta un Arduino para mostrar su interfaz.",
+        waitingStation: "Esperando a que la estaci\xf3n conecte un Arduino\u2026"
+    }
+};
+function t(key, vars = {}) {
+    const texts = TEXTS[(Edrys.language || "en").split("-")[0]] || TEXTS.en;
+    return (texts[key] || TEXTS.en[key]).replace(/\{(\w+)\}/g, (_, name)=>vars[name] ?? "");
+}
+// every language has every key
+for (const lang of Object.keys(TEXTS))for (const key of Object.keys(TEXTS.en))console.assert(!!TEXTS[lang][key], `i18n: ${lang}.${key} missing`);
+// Fills every element marked data-i18n (text) or data-i18n-title (title).
+function translatePage() {
+    for (const el of document.querySelectorAll("[data-i18n]"))el.textContent = t(el.dataset.i18n);
+    for (const el of document.querySelectorAll("[data-i18n-title]"))el.title = t(el.dataset.i18nTitle);
+}
 const $ = (id)=>document.getElementById(id);
 const ui = {
     badge: $("badge"),
@@ -116,44 +243,46 @@ function render() {
     // text and edrys-pill kind
     let badge;
     if (!ready) badge = [
-        "loading\u2026",
+        t("loading"),
         ""
     ];
     else if (!present) badge = [
-        "no station",
+        t("noStation"),
         ""
     ];
     else if (state.connected) badge = [
-        `connected \xb7 ${state.baudrate} baud`,
+        t("connected", {
+            baud: state.baudrate
+        }),
         "ok"
     ];
     else if (state.status === "connecting") badge = [
-        "connecting\u2026",
+        t("connecting"),
         "warn"
     ];
     else if (state.status === "lost") badge = [
-        "device lost",
+        t("lost"),
         "error"
     ];
     else badge = [
-        "not connected",
+        t("notConnected"),
         ""
     ];
     ui.badge.textContent = badge[0];
     ui.badge.className = "edrys-pill " + badge[1];
-    ui.message.textContent = ready && !present ? "Open this room as a station to connect an Arduino." : state.error;
+    ui.message.textContent = ready && !present ? t("openAsStation") : state.error;
     // students see the state, the station and teachers control it
     const controls = station || isTeacher();
     ui.stationControls.hidden = !(ready && controls);
     ui.baudrate.value = state.baudrate;
     ui.autoconnect.checked = state.autoconnect;
-    ui.connectLabel.textContent = state.connected ? "Disconnect" : "Connect";
+    ui.connectLabel.textContent = t(state.connected ? "disconnect" : "connect");
     ui.connect.disabled = !present || busy;
     ui.baudrate.disabled = ui.autoconnect.disabled = !present || busy || state.connected;
     ui.reload.disabled = !ready || !present;
-    ui.reload.title = controls ? "Ask the Arduino for its GUI again" : "Load the GUI again from the station";
+    ui.reload.title = t(controls ? "reloadArduino" : "reloadStation");
     ui.placeholder.hidden = guiReceived;
-    ui.placeholder.textContent = !ready ? "" : replayMissing ? "The GUI of the Arduino is too large to be sent to you. It shows up when the station reloads it." : state.connected ? "Waiting for the GUI of the Arduino\u2026" : station ? "Connect an Arduino to show its GUI." : "Waiting for the station to connect an Arduino\u2026";
+    ui.placeholder.textContent = !ready ? "" : replayMissing ? t("tooLarge") : state.connected ? t("waitingGui") : station ? t("connectToShow") : t("waitingStation");
 }
 // station: change the state and tell everyone
 function setState(patch) {
@@ -556,6 +685,11 @@ function onReloadClicked() {
 // Edrys
 Edrys.onReady(()=>{
     ready = true;
+    translatePage();
+    Edrys.onLanguage?.(()=>{
+        translatePage();
+        render();
+    });
     // the sandbox has most likely loaded by now
     helloSandbox();
     if (isStation()) {
@@ -584,6 +718,7 @@ Edrys.onUpdate(()=>{
     }
     render();
 });
+// body comes from other peers in several shapes; each branch checks it
 Edrys.onMessage(({ from, subject, body })=>{
     // edrys delivers our own messages back to us, we have handled them already
     if (from === Edrys.username) return;
@@ -651,4 +786,4 @@ window.addEventListener("message", (event)=>{
 ui.sandbox.addEventListener("load", helloSandbox);
 render();
 
-//# sourceMappingURL=index.837a9df7.js.map
+//# sourceMappingURL=index.05be7760.js.map
